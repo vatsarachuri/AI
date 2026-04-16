@@ -1,0 +1,16 @@
+# Comparison table
+print('\n Linkage Method Comparison:')
+print(f"{'Linkage':<12} {'Purity':>10} {'NMI':>10} {'Silhouette':>12}")
+print('-' * 46)
+for lm in linkage_methods:
+    r = hier_results[lm]
+    print(f"{lm:<12} {r['Purity']:>10.4f} {r['NMI']:>10.4f} {r['Silhouette']:>12.4f}")
+
+# Identify best linkage
+best_linkage = max(linkage_methods,
+                   key=lambda lm: (
+                       hier_results[lm]['Purity'] +
+                       hier_results[lm]['NMI'] +
+                       hier_results[lm]['Silhouette']
+                   ))
+print(f'\nBest linkage method (by sum of metrics): {best_linkage.upper()}')
